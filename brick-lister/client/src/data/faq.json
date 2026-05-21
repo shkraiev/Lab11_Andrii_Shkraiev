@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "question": "Jak importować nowy zestaw?",
+    "answer": "Wgraj pliki do katalogu media/ na serwerze, używając konwencji nazw {id}_preview.jpg, {id}_parts.csv oraz {id}_instruction.pdf. Po odświeżeniu listy Sets nowy zestaw pojawi się automatycznie."
+  },
+  {
+    "id": 2,
+    "question": "Jaki format powinien mieć plik CSV z częściami?",
+    "answer": "Pierwsza linia pliku to nagłówki kolumn — zalecane: PartNum, Name, Color, Quantity, Price. Wartości powinny być oddzielone przecinkami, ceny w formacie liczbowym (np. 0.15)."
+  },
+  {
+    "id": 3,
+    "question": "Czy moje zmiany w ilościach części są zapisywane?",
+    "answer": "Tak. Każda zmiana ilości jest zapisywana lokalnie w przeglądarce (localStorage) pod kluczem brick-lister:set:{id}. Po ponownym otwarciu zestawu Twoje zmiany pozostaną. Aby wrócić do oryginału z CSV, użyj przycisku Resetuj do CSV."
+  },
+  {
+    "id": 4,
+    "question": "Jak wyeksportować listę części?",
+    "answer": "Na stronie zestawu masz dwa przyciski: Pobierz CSV (eksport tabelaryczny z kolumną Value) oraz Generuj PDF (czytelny dokument do druku z podsumowaniem). Eksport zawsze odzwierciedla aktualne (zmodyfikowane) ilości."
+  },
+  {
+    "id": 5,
+    "question": "Dlaczego niektóre zestawy nie mają obrazka lub przycisku Lista części?",
+    "answer": "Aplikacja pokazuje tylko te akcje, dla których faktycznie istnieją pliki w katalogu media/. Jeśli brakuje pliku _preview.jpg, _parts.csv lub _instruction.pdf, odpowiednia opcja zostanie ukryta, a w miejscu obrazka pojawi się placeholder z numerem zestawu."
+  },
+  {
+    "id": 6,
+    "question": "Nie znalazłem odpowiedzi — co dalej?",
+    "answer": "Skorzystaj z formularza kontaktowego po prawej stronie. Wpisz tytuł, treść wiadomości i swój kontakt — odpowiemy najszybciej jak to możliwe."
+  }
+]

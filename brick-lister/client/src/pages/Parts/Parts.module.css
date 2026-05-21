@@ -1,0 +1,223 @@
+.page {
+  color: #1a1a1a;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.back {
+  display: inline-block;
+  font-size: 0.875rem;
+  color: #666;
+  margin-bottom: 0.4rem;
+  transition: color 0.15s ease;
+}
+
+.back:hover {
+  color: #5a3d7a;
+}
+
+.title {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.button,
+.buttonOutline {
+  padding: 0.55rem 1rem;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.button {
+  background-color: #5a3d7a;
+  color: #ffffff;
+  border-color: #5a3d7a;
+}
+
+.button:hover:not(:disabled) {
+  background-color: #482f63;
+  border-color: #482f63;
+}
+
+.buttonOutline {
+  background-color: #ffffff;
+  color: #1a1a1a;
+  border-color: #d8c8ec;
+}
+
+.buttonOutline:hover:not(:disabled) {
+  border-color: #5a3d7a;
+  color: #5a3d7a;
+}
+
+.button:disabled,
+.buttonOutline:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.status {
+  color: #666;
+  font-size: 0.95rem;
+}
+
+.errorBox {
+  padding: 1.25rem 1.5rem;
+  background-color: #fff5f5;
+  border: 1px solid #ffd6d6;
+  border-radius: 8px;
+  color: #6b1d1d;
+}
+
+.errorBox p {
+  margin: 0 0 0.5rem;
+}
+
+.errorBox code {
+  background-color: rgba(107, 29, 29, 0.08);
+  padding: 0.1rem 0.35rem;
+  border-radius: 3px;
+  font-size: 0.85em;
+}
+
+.errorHint {
+  font-size: 0.9rem;
+  color: #8a4a4a;
+}
+
+.linkButton {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.4rem 0.85rem;
+  border: 1px solid currentColor;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1rem;
+  background-color: #faf7fd;
+  border: 1px solid #e6dbf2;
+  border-radius: 8px;
+}
+
+.toolbarInfo {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.toolbarLabel {
+  font-weight: 600;
+  color: #5a3d7a;
+  font-size: 0.9rem;
+}
+
+.toolbarHint {
+  font-size: 0.85rem;
+  color: #777;
+}
+
+.toolbarActions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.tableWrap {
+  background-color: #ffffff;
+  border: 2px solid #5a3d7a;
+  border-radius: 10px;
+  overflow: hidden;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table thead th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  background-color: #5a3d7a;
+  color: #ffffff;
+  text-align: left;
+  padding: 0.75rem;
+  font-weight: 500;
+  font-size: 0.875rem;
+  letter-spacing: 0.02em;
+}
+
+.thRight {
+  text-align: right !important;
+}
+
+.table tbody tr:nth-child(even) {
+  background-color: #faf7fd;
+}
+
+.table tfoot td {
+  padding: 0.875rem 0.75rem;
+  background-color: #f3ecfa;
+  border-top: 2px solid #5a3d7a;
+  font-size: 1rem;
+}
+
+.totalLabel {
+  text-align: right;
+  font-weight: 500;
+  color: #444;
+}
+
+.totalValue {
+  text-align: right;
+  font-weight: 700;
+  color: #5a3d7a;
+  font-variant-numeric: tabular-nums;
+}
+
+.empty {
+  max-width: 480px;
+  margin: 3rem auto;
+  text-align: center;
+}
+
+.empty h1 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  margin: 0 0 0.75rem;
+}
+
+.empty p {
+  color: #555;
+  margin: 0 0 1.25rem;
+}
