@@ -3,10 +3,30 @@ const cors = require('cors');
 const fs = require('fs');
 const path = require('path');
 const { parse } = require('csv-parse/sync');
+const Database = require('better-sqlite3');
 
 const app = express();
 const PORT = 3001;
 const MEDIA_DIR = path.join(__dirname, '..', 'media');
+const DB_PATH = path.join(__dirname, 'data.sqlite');
+
+const db = new Database(DB_PATH);
+db.pragma('journal_mode = WAL');
+db.exec(`
+  CREATE TABLE IF NOT EXISTS messages (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    author TEXT NOT NULL,
+    title TEXT NOT NULL,
+    message TEXT NOT NULL,
+    created_at TEXT NOT NULL DEFAULT (datetime('now'))
+  );
+`);
+const insertMessage = db.prepare(
+  'INSERT INTO messages (author, title, message) VALUES (?, ?, ?)'
+);
+const selectMessages = db.prepare(
+  'SELECT id, author, title, message, created_at FROM messages ORDER BY id DESC LIMIT 100'
+);
 
 app.use(cors({ origin: 'http://localhost:5173' }));
 app.use(express.json());
@@ -111,8 +131,26 @@ app.get('/api/sets/:id/instruction', (req, res) => {
 
 app.post('/api/contact', (req, res) => {
   const { author, title, message } = req.body || {};
-  console.log('Contact form:', { author, title, message });
-  res.json({ ok: true, message: 'Wiadomość wysłana (mock)' });
+  if (!author?.trim() || !title?.trim() || !message?.trim()) {
+    return res.status(400).json({ ok: false, error: 'Wszystkie pola są wymagane' });
+  }
+  try {
+    const info = insertMessage.run(author.trim(), title.trim(), message.trim());
+    console.log(`Contact form saved: id=${info.lastInsertRowid}`);
+    res.json({ ok: true, id: info.lastInsertRowid, message: 'Wiadomość zapisana' });
+  } catch (err) {
+    console.error('DB insert error:', err);
+    res.status(500).json({ ok: false, error: 'Błąd zapisu do bazy danych' });
+  }
+});
+
+app.get('/api/messages', (req, res) => {
+  try {
+    res.json(selectMessages.all());
+  } catch (err) {
+    console.error('DB read error:', err);
+    res.status(500).json({ error: 'Błąd odczytu z bazy danych' });
+  }
 });
 
 app.listen(PORT, () => {

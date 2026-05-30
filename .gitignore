@@ -13,4 +13,7 @@ yarn-error.log*
 Thumbs.db
 .vscode/
 .idea/
-.claude/
+*.sqlite
+*.sqlite-journal
+*.sqlite-wal
+*.sqlite-shm
